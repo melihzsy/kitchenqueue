@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 5s        # how often Prometheus pulls /metrics (short, so the demo reacts fast)
+  evaluation_interval: 5s    # how often alert rules are checked
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  # Our application. "kitchenqueue" is the service name in docker-compose,
+  # which Docker's internal DNS resolves to the container.
+  - job_name: kitchenqueue
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["kitchenqueue:8000"]
+        labels:
+          service: kitchenqueue
+
+  # Prometheus also monitors itself.
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

@@ -1,0 +1,35 @@
+groups:
+  - name: kitchenqueue
+    rules:
+      # The service is not answering Prometheus at all.
+      - alert: KitchenQueueDown
+        expr: up{job="kitchenqueue"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "KitchenQueue API is down"
+          description: "Prometheus could not scrape {{ $labels.instance }} for 30 seconds."
+
+      # Too many orders are waiting in the kitchen (received or preparing).
+      - alert: KitchenBacklogHigh
+        expr: sum(orders_current{status=~"received|preparing"}) > 10
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Kitchen is falling behind"
+          description: "{{ $value }} orders have been waiting in the kitchen for more than 1 minute."
+
+      # More than 10% of requests end with a server error (5xx).
+      - alert: HighServerErrorRate
+        expr: |
+          sum(rate(http_requests_total{job="kitchenqueue", status=~"5.."}[2m]))
+            /
+          sum(rate(http_requests_total{job="kitchenqueue"}[2m])) > 0.10
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High 5xx error rate"
+          description: "{{ $value | humanizePercentage }} of requests are failing with 5xx."

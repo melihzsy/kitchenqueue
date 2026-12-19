@@ -1,0 +1,2 @@
+# Keep Unix line endings so configs and scripts work inside Linux containers and CI.
+* text=auto eol=lf
