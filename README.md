@@ -16,7 +16,7 @@ The application is intentionally small. The point of the project is everything a
 | Monitoring | **Prometheus + Grafana** | Scrapes `/metrics`, evaluates alert rules, shows a dashboard |
 | Logging (bonus) | **Grafana Loki + Grafana Alloy** | Collects the JSON logs of the API; search and filter by level in Grafana |
 
-> ESOF401 Software Deployment and Maintenance – Final Assignment.
+> ESOF401 Software Deployment and Maintenance – Final Assignment · Melih Özsoy · 20222022377
 
 ## Architecture
 
@@ -123,7 +123,7 @@ Each log line is one JSON object:
 ```json
 {"timestamp": "2026-12-19T18:02:11.412+00:00", "level": "WARNING", "logger": "kitchenqueue",
  "message": "invalid status transition rejected", "service": "kitchenqueue",
- "student_id": "000000000", "student_name": "Student Name",
+ "student_id": "20222022377", "student_name": "Melih Özsoy",
  "event": "invalid_transition", "order_id": 17, "from": "served", "to": "preparing"}
 ```
 
@@ -178,7 +178,7 @@ alloy/                  log collection pipeline
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `STUDENT_ID`, `STUDENT_NAME` | placeholders | Added to every log line |
+| `STUDENT_ID`, `STUDENT_NAME` | `20222022377`, `Melih Özsoy` | Added to every log line |
 | `FAILURE_RATE` | `0.05` | Share of orders that fail with 503 (simulated kitchen printer failure) |
 | `SLOW_MIN_SECONDS` / `SLOW_MAX_SECONDS` | `0.8` / `1.8` | Duration of the supplier stock check |
 | `LOG_LEVEL` | `INFO` | Python log level |

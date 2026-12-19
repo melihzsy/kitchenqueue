@@ -38,8 +38,8 @@ def setup_logging() -> logging.Logger:
         JsonFormatter(
             {
                 "service": "kitchenqueue",
-                "student_id": os.getenv("STUDENT_ID", "000000000"),
-                "student_name": os.getenv("STUDENT_NAME", "Student Name"),
+                "student_id": os.getenv("STUDENT_ID", "20222022377"),
+                "student_name": os.getenv("STUDENT_NAME", "Melih Özsoy"),
             }
         )
     )

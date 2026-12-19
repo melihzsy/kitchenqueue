@@ -46,7 +46,7 @@ def ts(title, targets, x, y, w=12, h=8, unit="short", stack=False, desc="", ds=P
     }
 
 
-title = sys.argv[1] if len(sys.argv) > 1 else "KitchenQueue - Student Name (000000000)"
+title = sys.argv[1] if len(sys.argv) > 1 else "KitchenQueue - Melih Özsoy (20222022377)"
 
 panels = [
     stat("Orders created (last 15 min)", "sum(increase(orders_created_total[15m]))", 0, 0, decimals=0,
