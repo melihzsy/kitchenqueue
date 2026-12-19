@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>KitchenQueue architecture</title>
+<style>
+  html, body { margin: 0; background: #ffffff; }
+  svg { display: block; font-family: "Segoe UI", Arial, sans-serif; }
+  .box { fill: #ffffff; stroke: #334155; stroke-width: 1.6; rx: 10; }
+  .app { fill: #eef2ff; stroke: #4338ca; }
+  .tool { fill: #f8fafc; }
+  .ext { fill: #fff7ed; stroke: #9a3412; }
+  .t { font-size: 15px; font-weight: 600; fill: #0f172a; }
+  .s { font-size: 12px; fill: #475569; }
+  .band { font-size: 13px; font-weight: 700; fill: #64748b; letter-spacing: .06em; }
+  .lbl { font-size: 11.5px; fill: #1e293b; }
+  .code { stroke: #334155; }
+  .metrics { stroke: #d97706; }
+  .logs { stroke: #059669; }
+  .query { stroke: #2563eb; }
+  .flow { fill: none; stroke-width: 2.2; }
+  .dash { stroke-dasharray: 7 5; }
+</style>
+</head>
+<body>
+<svg width="1400" height="820" viewBox="0 0 1400 820" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a-code" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="a-metrics" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+    <marker id="a-logs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+    <marker id="a-query" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+  </defs>
+
+  <text x="40" y="30" class="t" style="font-size:20px">KitchenQueue – architecture and data flows</text>
+  <text x="40" y="52" class="s">Melih Özsoy · 20222022377 · ESOF401 Final Assignment</text>
+
+  <!-- ===== CI/CD band ===== -->
+  <rect x="20" y="70" width="1360" height="160" fill="#f1f5f9" rx="14"/>
+  <text x="36" y="92" class="band">DEPLOYMENT (CI/CD) – GITHUB</text>
+
+  <rect x="40" y="115" width="150" height="70" class="box ext"/>
+  <text x="115" y="145" class="t" text-anchor="middle">Developer</text>
+  <text x="115" y="165" class="s" text-anchor="middle">VS Code, git</text>
+
+  <rect x="250" y="115" width="200" height="70" class="box tool"/>
+  <text x="350" y="145" class="t" text-anchor="middle">GitHub repository</text>
+  <text x="350" y="165" class="s" text-anchor="middle">melihzsy/kitchenqueue</text>
+
+  <rect x="510" y="102" width="470" height="96" class="box tool"/>
+  <text x="745" y="124" class="t" text-anchor="middle">GitHub Actions – .github/workflows/ci.yml</text>
+  <rect x="530" y="138" width="120" height="42" rx="21" fill="#e0f2fe" stroke="#0369a1"/>
+  <text x="590" y="164" class="lbl" text-anchor="middle">1 · Build</text>
+  <rect x="685" y="138" width="120" height="42" rx="21" fill="#e0f2fe" stroke="#0369a1"/>
+  <text x="745" y="164" class="lbl" text-anchor="middle">2 · Test (pytest)</text>
+  <rect x="840" y="138" width="125" height="42" rx="21" fill="#e0f2fe" stroke="#0369a1"/>
+  <text x="902" y="158" class="lbl" text-anchor="middle">3 · Package</text>
+  <text x="902" y="172" class="lbl" text-anchor="middle">image + smoke test</text>
+  <path d="M650,159 L683,159" class="flow code" marker-end="url(#a-code)"/>
+  <path d="M805,159 L838,159" class="flow code" marker-end="url(#a-code)"/>
+
+  <rect x="1050" y="115" width="300" height="70" class="box tool"/>
+  <text x="1200" y="145" class="t" text-anchor="middle">GitHub Container Registry</text>
+  <text x="1200" y="165" class="s" text-anchor="middle">ghcr.io/melihzsy/kitchenqueue</text>
+
+  <path d="M190,150 L248,150" class="flow code" marker-end="url(#a-code)"/>
+  <text x="219" y="142" class="lbl" text-anchor="middle">git push</text>
+  <path d="M450,150 L508,150" class="flow code" marker-end="url(#a-code)"/>
+  <text x="479" y="142" class="lbl" text-anchor="middle">trigger</text>
+  <path d="M980,150 L1048,150" class="flow code" marker-end="url(#a-code)"/>
+  <text x="1014" y="142" class="lbl" text-anchor="middle">push</text>
+
+  <!-- ===== Runtime band ===== -->
+  <rect x="300" y="262" width="1080" height="530" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="8 6" rx="14"/>
+  <text x="1364" y="286" class="band" text-anchor="end">PACKAGING + RUNTIME – docker compose up (docker-compose.yml)</text>
+
+  <!-- outside actors -->
+  <rect x="40" y="330" width="210" height="76" class="box ext"/>
+  <text x="145" y="360" class="t" text-anchor="middle">scripts/traffic.py</text>
+  <text x="145" y="380" class="s" text-anchor="middle">waiters + kitchen simulation</text>
+
+  <rect x="40" y="610" width="210" height="76" class="box ext"/>
+  <text x="145" y="642" class="t" text-anchor="middle">Browser (user)</text>
+  <text x="145" y="662" class="s" text-anchor="middle">localhost:3000 / :9090 / :8000</text>
+
+  <!-- API -->
+  <rect x="380" y="320" width="270" height="130" class="box app"/>
+  <text x="515" y="350" class="t" text-anchor="middle">KitchenQueue API</text>
+  <text x="515" y="370" class="s" text-anchor="middle">Python · FastAPI · Dockerfile · :8000</text>
+  <text x="515" y="395" class="s" text-anchor="middle">POST /orders · GET /orders</text>
+  <text x="515" y="413" class="s" text-anchor="middle">PATCH /orders/{id}/status</text>
+  <text x="515" y="431" class="s" text-anchor="middle">GET /health · GET /metrics</text>
+
+  <!-- Docker engine -->
+  <rect x="380" y="580" width="270" height="80" class="box tool"/>
+  <text x="515" y="612" class="t" text-anchor="middle">Docker engine</text>
+  <text x="515" y="632" class="s" text-anchor="middle">container stdout (JSON log lines)</text>
+
+  <!-- Prometheus -->
+  <rect x="770" y="320" width="250" height="110" class="box tool"/>
+  <text x="895" y="350" class="t" text-anchor="middle">Prometheus · :9090</text>
+  <text x="895" y="370" class="s" text-anchor="middle">prometheus.yml (scrape every 5 s)</text>
+  <text x="895" y="390" class="s" text-anchor="middle">alerts.yml: KitchenBacklogHigh,</text>
+  <text x="895" y="408" class="s" text-anchor="middle">HighServerErrorRate, KitchenQueueDown</text>
+
+  <!-- Alloy -->
+  <rect x="770" y="580" width="250" height="80" class="box tool"/>
+  <text x="895" y="612" class="t" text-anchor="middle">Grafana Alloy · :12345</text>
+  <text x="895" y="632" class="s" text-anchor="middle">config.alloy (parse JSON, label level)</text>
+
+  <!-- Grafana -->
+  <rect x="1110" y="320" width="240" height="110" class="box tool"/>
+  <text x="1230" y="350" class="t" text-anchor="middle">Grafana · :3000</text>
+  <text x="1230" y="370" class="s" text-anchor="middle">provisioned data sources</text>
+  <text x="1230" y="390" class="s" text-anchor="middle">KitchenQueue dashboard</text>
+  <text x="1230" y="408" class="s" text-anchor="middle">(11 panels, logs panel)</text>
+
+  <!-- Loki -->
+  <rect x="1110" y="580" width="240" height="80" class="box tool"/>
+  <text x="1230" y="612" class="t" text-anchor="middle">Loki · :3100</text>
+  <text x="1230" y="632" class="s" text-anchor="middle">loki-config.yml (7-day retention)</text>
+
+  <!-- image from registry / local build -->
+  <path d="M1200,185 L1200,240 L515,240 L515,318" class="flow code dash" marker-end="url(#a-code)"/>
+  <text x="860" y="234" class="lbl" text-anchor="middle">same Dockerfile → image (built locally by compose, or pulled from GHCR)</text>
+
+  <!-- traffic -> API -->
+  <path d="M250,368 L378,368" class="flow code" marker-end="url(#a-code)"/>
+  <text x="314" y="360" class="lbl" text-anchor="middle">HTTP</text>
+
+  <!-- metrics: Prometheus pulls -->
+  <path d="M768,375 L652,375" class="flow metrics" marker-end="url(#a-metrics)"/>
+  <text x="710" y="366" class="lbl" text-anchor="middle">scrape</text>
+  <text x="710" y="392" class="lbl" text-anchor="middle">/metrics</text>
+
+  <!-- logs -->
+  <path d="M515,450 L515,578" class="flow logs" marker-end="url(#a-logs)"/>
+  <text x="525" y="520" class="lbl">JSON logs (stdout)</text>
+  <path d="M652,620 L768,620" class="flow logs" marker-end="url(#a-logs)"/>
+  <text x="710" y="611" class="lbl" text-anchor="middle">read via</text>
+  <text x="710" y="640" class="lbl" text-anchor="middle">docker.sock</text>
+  <path d="M1020,620 L1108,620" class="flow logs" marker-end="url(#a-logs)"/>
+  <text x="1064" y="611" class="lbl" text-anchor="middle">push</text>
+
+  <!-- queries -->
+  <path d="M1108,375 L1022,375" class="flow query" marker-end="url(#a-query)"/>
+  <text x="1065" y="366" class="lbl" text-anchor="middle">PromQL</text>
+  <path d="M1230,430 L1230,578" class="flow query" marker-end="url(#a-query)"/>
+  <text x="1240" y="510" class="lbl">LogQL</text>
+
+  <!-- browser -> grafana -->
+  <path d="M250,670 L330,670 L330,760 L1365,760 L1365,375 L1352,375" class="flow query" marker-end="url(#a-query)"/>
+  <text x="840" y="752" class="lbl" text-anchor="middle">dashboards, log search, alerts</text>
+
+  <!-- legend -->
+  <g transform="translate(40,730)">
+    <text x="0" y="0" class="band">LEGEND</text>
+    <path d="M0,18 L40,18" class="flow code"/><text x="48" y="22" class="lbl">code / image / requests</text>
+    <path d="M0,38 L40,38" class="flow metrics"/><text x="48" y="42" class="lbl">metrics</text>
+    <path d="M150,38 L190,38" class="flow logs"/><text x="198" y="42" class="lbl">logs</text>
+    <path d="M0,58 L40,58" class="flow query"/><text x="48" y="62" class="lbl">queries (Grafana)</text>
+  </g>
+</svg>
+</body>
+</html>

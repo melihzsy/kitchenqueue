@@ -20,6 +20,11 @@ The application is intentionally small. The point of the project is everything a
 
 ## Architecture
 
+![Architecture](docs/architecture.png)
+
+The same flows as a Mermaid diagram (the PNG is generated from `docs/architecture.html`;
+screenshots of the running system are in `docs/screenshots/`):
+
 ```mermaid
 flowchart LR
     dev[Developer] -- git push --> gh[GitHub repo]
